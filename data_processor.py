@@ -7,9 +7,11 @@ class DataProcessor(ABC):
         self._storage: list[tuple[int, str]] = []
         self._rank: int = 0
 
+    @abstractmethod
     def validate(self, data: Any) -> bool:
         ...
 
+    @abstractmethod
     def ingest(self, data: Any) -> None:
         ...
 
