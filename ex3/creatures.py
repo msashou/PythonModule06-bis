@@ -43,12 +43,52 @@ class TransformCapability(ABC):
         ...
 
 
+class Shiftling(Creature, TransformCapability):
+    def __init__(self) -> None:
+        Creature.__init__(self, "Shiftling", "Normal")
+        TransformCapability.__init__(self)
+
+    def attack(self):
+        if self._transformed:
+            return "Shiftling performs a boosted strike!"
+        else:
+            return "Shiftling attacks normally."
+
+    def transform(self) -> str:
+        self._transformed = True
+        return "Shiftling shifts into a sharer form!"
+
+    def revert(self) -> str:
+        self._transformed = False
+        return "Shifting returns to normal."
+
+
+class Morphagon(Creature, TransformCapability):
+    def __init__(self) -> None:
+        Creature.__init__(self, "Morphagon", "Normal/Dragon")
+        TransformCapability.__init__(self)
+
+    def attack(self):
+        if self._transformed:
+            return "Morphagon unleashes a devasting morph strike!"
+        else:
+            return "Morphagon attacks normally."
+
+    def transform(self) -> str:
+        self._transformed = True
+        return "Morphagon morphs into a dragonic battle form!"
+
+    def revert(self) -> str:
+        self._transformed = False
+        return "Morphagon stabilies its form."
+
+
 class CreatureFactory(ABC):
     def __init__(self) -> None:
         ...
 
     @abstractmethod
-    def creater_base(self) -> None:
+    def create_base(self) -> None:
         ...
 
     @abstractmethod
@@ -56,40 +96,17 @@ class CreatureFactory(ABC):
         ...
 
 
-class Shiftling(Creature, TransformCapability):
-    def __init__(self) -> None:
-        Creature.__init__(self, "Shiftling", "Normal")
-        TransformCapability.__init__(self)
+class FlameFactory(CreatureFactory):
+    def create_base(self) -> Creature:
+        return Flameling()
 
-    def attack(self):
-        return super().attack()
-
-    def transform(self) -> str:
-        ...
-
-    def revert(self) -> str:
-        ...
+    def create_evloved(self) -> Creature:
+        return Pyrodon()
 
 
-class Morphagon(Creature, TransformCapability):
-    def __init__(self) -> None:
-        Creature.__init__(self, "Morphagon", "Normal/Dragon")
+class TransformCreatureFactory(CreatureFactory):
+    def create_base(self) -> Creature:
+        return Shiftling()
 
-    def attack(self):
-        ...
-
-    def transform(self) -> str:
-        ...
-
-    def revert(self) -> str:
-        ...
-
-
-
-
-s = Shiftling()
-print(s.describe())
-print(s.attack())
-print(s.transform())
-print(s.attack())
-print(s.revert())
+    def create_evloved(self) -> Creature:
+        return Morphagon()
