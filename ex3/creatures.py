@@ -12,7 +12,7 @@ class Creature(ABC):
 
     def describe(self) -> str:
         return f"{self._name} is a {self._type} type Creature"
-       
+
 
 class Flameling(Creature):
     def __init__(self) -> None:
@@ -27,7 +27,7 @@ class Pyrodon(Creature):
         super().__init__("Pyrodon", "Fire/Flying")
 
     def attack(self) -> str:
-        return ("Pyrodon uses Flamethrower!")
+        return "Pyrodon uses Flamethrower!"
 
 
 class TransformCapability(ABC):
@@ -43,19 +43,6 @@ class TransformCapability(ABC):
         ...
 
 
-class Shiftling(Creature, TransformCapability):
-    def __init__(self) -> None:
-        Creature.__init__(self, "Shiftling", "Normal")
-        TransformCapability.__init__(self)
-
-    def attack(self):
-        return super().attack()
-
-
-class Morphagon(Creature, TransformCapability):
-    ...
-
-
 class CreatureFactory(ABC):
     def __init__(self) -> None:
         ...
@@ -67,3 +54,42 @@ class CreatureFactory(ABC):
     @abstractmethod
     def create_evloved(self) -> None:
         ...
+
+
+class Shiftling(Creature, TransformCapability):
+    def __init__(self) -> None:
+        Creature.__init__(self, "Shiftling", "Normal")
+        TransformCapability.__init__(self)
+
+    def attack(self):
+        return super().attack()
+
+    def transform(self) -> str:
+        ...
+
+    def revert(self) -> str:
+        ...
+
+
+class Morphagon(Creature, TransformCapability):
+    def __init__(self) -> None:
+        Creature.__init__(self, "Morphagon", "Normal/Dragon")
+
+    def attack(self):
+        ...
+
+    def transform(self) -> str:
+        ...
+
+    def revert(self) -> str:
+        ...
+
+
+
+
+s = Shiftling()
+print(s.describe())
+print(s.attack())
+print(s.transform())
+print(s.attack())
+print(s.revert())
