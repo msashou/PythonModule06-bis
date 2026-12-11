@@ -1,41 +1,34 @@
-import ex3
+from ex3 import CreatureFactory, FlameFactory, TransformCreatureFactory
 
 
-def testing_factory() -> None:
+def testing_factory(factory: FlameFactory) -> None:
     print("Testing factory")
-    frame_factory = ex3.FlameFactory()
-    f = frame_factory.create_base()
-    print(f.describe())
-    print(f.attack())
-    p = frame_factory.create_evloved()
-    print(p.describe())
-    print(p.attack)
+    b = factory.create_base()
+    print(b.describe())
+    print(b.attack())
+    e = factory.create_evolved()
+    print(e.describe())
+    print(e.attack())
     print("")
-    
-    
 
-if __name__ == "__main__":
-    print("Testing factory")
-    frame_factory = ex3.FlameFactory()
-    f = frame_factory.create_base()
-    print(f.describe())
-    print(f.attack())
-    p = frame_factory.create_evloved()
-    print(p.describe())
-    print(p.attack())
-    print("")
-    print("Testing factory")
-    transform_factory = ex3.TransformCreatureFactory()
-    s = transform_factory.create_base()
-    print(s.describe())
-    print(s.attack())
-    m = transform_factory.create_evloved()
-    print(m.describe())
-    print(m.attack())
-    print("")
+
+def testing_battle(f1: CreatureFactory, f2: TransformCreatureFactory) -> None:
+    print("Testing battle")
+    f = f1.create_base()
+    t = f2.create_base()
     print(f.describe())
     print(" vs.")
-    print(s.describe())
+    print(t.describe())
     print(" fight!")
     print(f.attack())
-    print(s.attack())
+    print(t.attack())
+
+
+if __name__ == "__main__":
+    flame = FlameFactory()
+    testing_factory(flame)
+    factory = TransformCreatureFactory()
+    testing_factory(factory)
+    f_factory = FlameFactory()
+    t_factory = TransformCreatureFactory()
+    testing_battle(f_factory, t_factory)

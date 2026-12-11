@@ -23,7 +23,7 @@ class Flameling(Creature):
 
 
 class Pyrodon(Creature):
-    def __init__(self):
+    def __init__(self) -> None:
         super().__init__("Pyrodon", "Fire/Flying")
 
     def attack(self) -> str:
@@ -48,7 +48,7 @@ class Shiftling(Creature, TransformCapability):
         Creature.__init__(self, "Shiftling", "Normal")
         TransformCapability.__init__(self)
 
-    def attack(self):
+    def attack(self) -> str:
         if self._transformed:
             return "Shiftling performs a boosted strike!"
         else:
@@ -56,11 +56,11 @@ class Shiftling(Creature, TransformCapability):
 
     def transform(self) -> str:
         self._transformed = True
-        return "Shiftling shifts into a sharer form!"
+        return "Shiftling shifts into a sharper form!"
 
     def revert(self) -> str:
         self._transformed = False
-        return "Shifting returns to normal."
+        return "Shiftling returns to normal."
 
 
 class Morphagon(Creature, TransformCapability):
@@ -68,9 +68,9 @@ class Morphagon(Creature, TransformCapability):
         Creature.__init__(self, "Morphagon", "Normal/Dragon")
         TransformCapability.__init__(self)
 
-    def attack(self):
+    def attack(self) -> str:
         if self._transformed:
-            return "Morphagon unleashes a devasting morph strike!"
+            return "Morphagon unleashes a devastating morph strike!"
         else:
             return "Morphagon attacks normally."
 
@@ -80,7 +80,7 @@ class Morphagon(Creature, TransformCapability):
 
     def revert(self) -> str:
         self._transformed = False
-        return "Morphagon stabilies its form."
+        return "Morphagon stabilizes its form."
 
 
 class CreatureFactory(ABC):
@@ -88,11 +88,11 @@ class CreatureFactory(ABC):
         ...
 
     @abstractmethod
-    def create_base(self) -> None:
+    def create_base(self) -> Creature:
         ...
 
     @abstractmethod
-    def create_evloved(self) -> None:
+    def create_evolved(self) -> Creature:
         ...
 
 
@@ -100,7 +100,7 @@ class FlameFactory(CreatureFactory):
     def create_base(self) -> Creature:
         return Flameling()
 
-    def create_evloved(self) -> Creature:
+    def create_evolved(self) -> Creature:
         return Pyrodon()
 
 
@@ -108,5 +108,5 @@ class TransformCreatureFactory(CreatureFactory):
     def create_base(self) -> Creature:
         return Shiftling()
 
-    def create_evloved(self) -> Creature:
+    def create_evolved(self) -> Creature:
         return Morphagon()
