@@ -1,4 +1,4 @@
-from ex3 import CreatureFactory, FlameFactory, TransformCreatureFactory
+from ex3 import CreatureFactory, TransformCreatureFactory, TransformCapability
 
 
 def transform_factory(factory: CreatureFactory) -> None:
@@ -7,16 +7,18 @@ def transform_factory(factory: CreatureFactory) -> None:
     print(" base:")
     print(s.describe())
     print(s.attack())
-    print(s.transform())
-    print(s.attack())
-    print(s.revert())
+    if isinstance(s, TransformCapability):
+        print(s.transform())
+        print(s.attack())
+        print(s.revert())
     print(" evolved:")
     m = factory.create_evolved()
     print(m.describe())
     print(m.attack())
-    print(m.transform())
-    print(m.attack())
-    print(m.revert())
+    if isinstance(m, TransformCapability):
+        print(m.transform())
+        print(m.attack())
+        print(m.revert())
 
 
 if __name__ == "__main__":
